@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PLANT SAFE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f2e7;--card:#fff;--ink:#1f3a2b;--mut:#5b6f62;--g:#2f5d43;--sage:#a9c3ad;--gold:#b8963e;--warn:#fff4e0;--line:#e3dccb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14201a;--card:#1d2d24;--ink:#eef2e6;--mut:#a7b8ab;--g:#7fb48f;--sage:#3b5a46;--gold:#d3b25a;--warn:#3a3220;--line:#2f4437}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,'Times New Roman',serif}
+h1,h2,h3,button,nav{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 14px;font-size:13px;cursor:pointer}
+nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+main{max-width:960px;margin:0 auto;padding:18px 16px 40px;animation:f .35s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero{text-align:center;padding:30px 10px;background:linear-gradient(160deg,var(--sage),var(--bg));border-radius:24px}
+.hero h1{font-size:clamp(34px,8vw,60px);letter-spacing:.12em;margin:0;color:var(--g)}
+.tag{color:var(--gold);font-weight:700;letter-spacing:.08em;font-family:system-ui}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;color:var(--ink);box-shadow:0 2px 8px #0000000d}
+button.card{cursor:pointer;font:inherit;transition:transform .2s}button.card:hover{transform:translateY(-3px)}
+.btn{background:var(--g);color:#fff;border:0;border-radius:24px;padding:11px 22px;font:600 15px system-ui;cursor:pointer;margin:4px 4px 4px 0}
+.btn.alt{background:transparent;color:var(--g);border:1px solid var(--g)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.right{border-color:#3d8b5a;background:#3d8b5a26}.opt.wrong{border-color:var(--gold);background:var(--warn)}
+.warn{background:var(--warn);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}
+.ill{width:100%;height:84px;border-radius:12px;background:var(--sage);display:block;margin-bottom:8px}
+.pill{display:inline-block;background:var(--sage);color:var(--ink);border-radius:12px;padding:2px 10px;font:12px system-ui;margin:2px 0}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+h2{color:var(--g)}h3{margin:14px 0 4px;color:var(--g);font-size:16px}
+ul{padding-left:20px;margin:4px 0}small,.mut{color:var(--mut)}
+footer{max-width:960px;margin:0 auto;padding:0 16px 30px}
+.sp{display:inline-block;width:16px;height:16px;border:3px solid var(--sage);border-top-color:var(--g);border-radius:50%;animation:r 1s linear infinite;vertical-align:middle}@keyframes r{to{transform:rotate(360deg)}}
+</style></head><body>
+<header><nav id="nav"></nav></header>
+<main id="m"></main>
+<footer><div class="warn"><b>Disclaimer:</b> PLANT SAFE is an educational awareness platform. It does not diagnose poisoning or replace professional medical advice. If you suspect plant poisoning, contact a poison center or emergency medical service immediately. Do not delay seeking help to use this website.</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ORGANIZERS: add verified Egyptian contacts here, e.g. {name:'Poison Control Center (verified name)',phone:'verified number'}
+const CONTACTS=[];
+// ---------- Approved knowledge base ----------
+const P=[
+{n:'Nutmeg',s:'Myristica fragrans',part:'Seed (ground spice)',tox:'Myristicin and related aromatic compounds',
+why:'In ordinary food amounts nutmeg is a spice. Taken in large, medicinal or recreational amounts, compounds such as myristicin can affect the brain and body.',
+exp:['Swallowing large amounts of ground nutmeg, sometimes to “treat” symptoms or for a “high”','Children eating spices from an open kitchen jar'],
+eff:['Nausea and vomiting','Racing heartbeat, dizziness, agitation','Confusion or hallucinations','Effects can be delayed and last many hours'],
+risk:'Children, pregnant individuals, and people taking other medicines or substances.',
+safe:['Use nutmeg only as a food spice','Store spices out of children’s reach','Do not use it as a home remedy'],
+rem:'A spice in food is not the same as a remedy in the stomach.',
+tip:'Keep spice jars out of children’s reach.'},
+{n:'Bitter Almond',s:'Prunus dulcis var. amara',part:'Kernel (the seed inside the stone)',tox:'Amygdalin, a cyanogenic glycoside that can release cyanide',
+why:'Raw bitter almond kernels contain amygdalin. When the kernel is chewed or digested, it can release cyanide, a poison that stops cells using oxygen. Ordinary sweet almonds are a different, edible variety.',
+exp:['Eating raw bitter kernels as a snack or “natural” remedy','Mixing up bitter and sweet almonds','Children eating kernels found at home'],
+eff:['Headache, dizziness, nausea','Confusion and weakness','Difficulty breathing or collapse in serious poisoning'],
+risk:'Children are especially vulnerable, as are pregnant individuals and anyone eating many kernels.',
+safe:['Never eat raw bitter almonds','Do not make homemade preparations from them','Label and store nuts and kernels separately'],
+rem:'Bitter is a warning, not a flavour to chase.',
+tip:'Check labels: sweet almonds from a shop are not the same as bitter almond kernels.'},
+{n:'Colocynth',s:'Citrullus colocynthis',part:'Dried fruit pulp',tox:'Cucurbitacins (very bitter, irritating compounds)',
+why:'The fruit pulp is a strong irritant to the gut. Cucurbitacins can cause severe stomach and bowel injury.',
+exp:['Using it as a homemade laxative or folk remedy','Children picking up the round, melon-like fruit','Confusing it with an edible gourd or melon'],
+eff:['Severe stomach pain','Repeated vomiting and diarrhea, sometimes bloody','Dehydration'],
+risk:'Children, older adults, pregnant individuals, and people with bowel or kidney problems.',
+safe:['Do not use colocynth as a laxative or remedy','Do not pick or taste wild gourds','Keep wild-collected plants away from food areas'],
+rem:'If a plant is a powerful laxative, it can also be a poison.',
+tip:'Never eat a wild gourd or melon you cannot identify with certainty.'},
+{n:'Ephedra',s:'Ephedra species',part:'Dried stems and twigs',tox:'Ephedrine-type alkaloids (stimulants)',
+why:'Ephedrine-type alkaloids act like stimulants. They can raise heart rate and blood pressure and have been linked to serious heart and nervous-system events.',
+exp:['Weight-loss, energy, or sports products','Herbal teas or tonics','Combining with caffeine or decongestants'],
+eff:['Pounding heartbeat, high blood pressure','Anxiety, tremor, trouble sleeping','Seizures, stroke, or heart problems in serious cases'],
+risk:'People with heart disease, high blood pressure, thyroid problems, anxiety, or pregnancy; also anyone using other stimulants.',
+safe:['Avoid ephedra-containing supplements','Read labels for “ma huang” or ephedrine alkaloids','Talk to a healthcare professional before any herbal stimulant'],
+rem:'A “natural energy” product can still strain the heart.',
+tip:'Look for “ma huang” on supplement labels.'},
+{n:'Datura',s:'Datura stramonium',part:'All parts, especially seeds and leaves',tox:'Tropane alkaloids (atropine-like: hyoscyamine, scopolamine)',
+why:'Datura contains alkaloids that block the body’s “anticholinergic” signals (the nerve messages that control saliva, sweat, heart rate and thinking), causing a recognisable but dangerous pattern.',
+exp:['Children playing with or eating seeds, flowers, or spiny pods','Mistaking leaves or seeds for edible plants','Using it as a herbal tea or smoke'],
+eff:['Dry mouth, hot dry flushed skin','Wide pupils and blurred vision','Fast heartbeat','Confusion, hallucinations, agitation'],
+risk:'Children are at highest risk, and older adults and pregnant individuals.',
+safe:['Learn to recognise it and remove it from play areas, wearing gloves','Never make teas or smoke from it','Wash hands after handling; keep hands away from eyes'],
+rem:'A pretty flower in the garden can be dangerous in a child’s mouth.',
+tip:'If a child may have eaten a plant, call a poison center at once: do not wait for symptoms.'},
+{n:'Comfrey Root',s:'Symphytum officinale',part:'Root (leaf also contains toxins)',tox:'Pyrrolizidine alkaloids (liver-toxic)',
+why:'Pyrrolizidine alkaloids can damage the liver, including blocking its small blood vessels. Harm can build up quietly with repeated internal use.',
+exp:['Drinking comfrey tea or taking comfrey capsules','Confusing comfrey leaves with edible greens','Applying it repeatedly to broken skin'],
+eff:['Tiredness, nausea, belly swelling','Yellowing of skin or eyes','Liver damage that may not cause early warning signs'],
+risk:'People with liver disease, pregnant or breastfeeding individuals, children, and heavy long-term users.',
+safe:['Do not take comfrey by mouth','Do not apply to broken skin','Ask a healthcare professional about any herbal product for the liver or joints'],
+rem:'Liver harm can be silent until it is serious.',
+tip:'Avoid internal comfrey products altogether.'},
+{n:'Aconite',s:'Aconitum species (monkshood)',part:'Root (tubers); all parts are toxic',tox:'Aconitine and related alkaloids',
+why:'Aconitine affects nerves and the heart’s rhythm. Poisoning can occur from eating the plant, from improperly processed traditional preparations, and possibly from handling it.',
+exp:['Garden monkshood within reach of children','Root mistaken for an edible root','Unregulated or improperly prepared traditional remedies'],
+eff:['Tingling or numbness of mouth and limbs','Nausea, vomiting, weakness','Slow or irregular heartbeat that can be life-threatening'],
+risk:'Children, and anyone using unregulated root preparations.',
+safe:['Never eat any part of monkshood','Wear gloves and wash hands after garden handling','Avoid unlabelled root remedies'],
+rem:'Never eat what you cannot identify: some roots look harmless.',
+tip:'Wear gloves when gardening and wash hands afterwards.'},
+{n:'Licorice',s:'Glycyrrhiza glabra',part:'Root',tox:'Glycyrrhizin (glycyrrhizic acid)',
+why:'Glycyrrhizin can make the body hold salt and water and lose potassium. Regular large intake from sweets, teas, or supplements can raise blood pressure and affect heart rhythm.',
+exp:['Eating a lot of real licorice sweets regularly','Daily licorice tea or supplements','Combining with medicines such as diuretics or heart medicines'],
+eff:['High blood pressure','Swelling, headache','Muscle weakness or irregular heartbeat from low potassium'],
+risk:'People with high blood pressure, heart or kidney disease, pregnant individuals, and those on diuretics or digoxin.',
+safe:['Treat licorice root products as medicines, not sweets','Limit regular intake','Check with a pharmacist if you take blood-pressure or heart medicines'],
+rem:'Even a familiar sweet can have drug-like effects when overused.',
+tip:'Check ingredients for licorice root or glycyrrhizin.'},
+{n:'Aloe Latex',s:'Aloe species',part:'Bitter yellow latex just under the leaf skin (not the clear inner gel)',tox:'Anthraquinones such as aloin (stimulant laxatives)',
+why:'The yellow latex is a strong stimulant laxative. Aloe vera gel from the inner leaf is a different product. Latex can cause cramping and heavy diarrhea, and long-term use can upset body salts.',
+exp:['Using aloe “juice” or latex products as a laxative or detox','Confusing latex with gel','Taking more because it is “natural”'],
+eff:['Cramping and diarrhea','Dehydration','Low potassium and weakness with prolonged use'],
+risk:'Children, pregnant or breastfeeding individuals, and people with kidney, heart, or bowel disease.',
+safe:['Do not use aloe latex as a regular laxative','Read the label: latex or aloin versus inner-leaf gel','Ask a pharmacist before laxative use'],
+rem:'Aloe gel and aloe latex are not the same.',
+tip:'Check whether a product says “latex” or “aloin.”'},
+{n:'Croton Oil',s:'Croton tiglium',part:'Seed oil',tox:'Phorbol esters (strong irritants)',
+why:'Croton oil is a violent irritant. It can injure the skin, eyes, mouth and gut. It is unrelated to castor oil or ordinary cooking oils.',
+exp:['Misused as a strong laxative','Skin or eye contact with the oil or seeds','Mislabelled or unlabelled oils in the home'],
+eff:['Burning mouth and throat, severe abdominal pain','Severe vomiting and diarrhea','Skin redness, blisters, and eye injury'],
+risk:'Children and anyone who may mistake it for another oil.',
+safe:['Do not use croton oil on or in the body','Keep unlabelled oils away from children','Never decant oils into food or drink containers'],
+rem:'An unlabelled oil is an unknown risk.',
+tip:'Always keep original labels on bottles.'}];
+// simple botanical illustrations (labelled as illustrations)
+const ILL=['<ellipse cx="50" cy="42" rx="14" ry="19" fill="#8a5a3c"/><path d="M50 23v38" stroke="#d9b98a"/>','<path d="M50 20c18 10 18 36 0 46-18-10-18-36 0-46z" fill="#c9a679"/><path d="M50 24v38" stroke="#8a6a3c"/>','<circle cx="50" cy="42" r="20" fill="#b8c15a"/><path d="M36 30c10 8 18 8 28 0M34 44c12 6 20 6 32 0" stroke="#6b7a2c" fill="none"/>','<path d="M50 66V20M50 56l-12-12M50 48l12-12M50 38l-9-9" stroke="#2f6b43" stroke-width="3" fill="none"/>','<path d="M36 28c6-12 22-12 28 0l-6 22H42z" fill="#e8e0f2"/><path d="M50 50v18" stroke="#2f6b43" stroke-width="3"/><circle cx="50" cy="40" r="3" fill="#b8963e"/>','<path d="M20 60c10-30 50-30 60 0-20-10-40-10-60 0z" fill="#6b8f3c"/><path d="M50 36v26" stroke="#8a5a3c" stroke-width="4"/>','<path d="M38 22h24l-4 20c-2 8-14 8-16 0z" fill="#6a4fa3"/><path d="M50 44v22" stroke="#2f6b43" stroke-width="3"/>','<path d="M20 58l60-26" stroke="#7a4a2a" stroke-width="8" stroke-linecap="round"/><path d="M26 66l54-24" stroke="#a87444" stroke-width="3"/>','<path d="M50 66c-20-6-24-30-12-44 4 12 10 18 12 44 4-26 10-32 14-44 10 14 6 38-14 44z" fill="#5f9a5a"/>','<path d="M50 64c-14 0-18-14-10-24 4-6 4-12 10-18 6 6 6 12 10 18 8 10 4 24-10 24z" fill="#d9b24a"/>'];
+const ill=i=>`<svg class="ill" viewBox="0 0 100 84" role="img" aria-label="Botanical illustration of ${esc(P[i].n)}">${ILL[i]}</svg>`;
+// ---------- Pre-written scenarios (fallback) ----------
+const S=[
+{p:0,t:'The Curious Child',st:'Your 4-year-old climbed onto the counter and you find the open nutmeg jar with powder around her mouth. She seems sleepy and a little restless.',o:['Make her vomit so it comes out','Call a poison center or emergency service now and tell them what and roughly how much she may have eaten','Wait and see if she gets worse before calling'],a:1,fb:'Spice jars seem harmless, but large amounts of nutmeg can affect the brain and heart, and effects can be delayed. Call for advice before symptoms appear. Do not induce vomiting.',m:'Store spices out of children’s reach and call early.'},
+{p:1,t:'The Homemade Herbal Remedy',st:'A relative tells you to use bitter almond kernels as a natural remedy because “almonds are healthy.”',o:['Yes, natural means safe','Avoid it: bitter almond kernels can release cyanide, and sweet almonds are a different variety','Use half and see how you feel'],a:1,fb:'A homemade natural preparation is not necessarily safe. Raw bitter almond kernels contain amygdalin, which can release cyanide. Never experiment “to see how you feel.”',m:'Ask a pharmacist before using any home remedy.'},
+{p:2,t:'The Detox Wish',st:'A friend suggests a wild bitter gourd-like fruit, colocynth, as a “natural cleanse.”',o:['Try a small piece','Do not use it: colocynth can cause severe stomach and bowel injury','Boil it so it is gentler'],a:1,fb:'Colocynth is a harsh irritant, not a gentle cleanse. Cooking is not a safe fix.',m:'A strong laxative effect is a sign of irritation, not detox.'},
+{p:3,t:'The Energy Booster',st:'You are tired and a supplement label lists “ma huang.” A friend says it is natural so it is safe.',o:['It is natural, so it is fine to take with coffee','Ma huang is ephedra, a stimulant that can strain the heart and blood pressure, so avoid it and ask a pharmacist for advice','Take it only on an empty stomach'],a:1,fb:'Ephedra contains ephedrine-type stimulants linked to serious heart and nervous-system effects, especially with caffeine.',m:'Read the label and ask before any stimulant supplement.'},
+{p:4,t:'The Household Garden',st:'Your family plans a garden where young children play. You notice a spiky-podded plant that looks like Datura.',o:['Leave it, children will not eat it','Have the plant identified, keep children away, and remove it carefully with gloves, washing hands afterwards','Pull it out bare-handed and rub your eyes later'],a:1,fb:'Datura contains toxic alkaloids throughout. Remove it with gloves and keep hands away from eyes. If a child may have eaten any part, call poison control immediately.',m:'Know your garden plants before children play there.'},
+{p:5,t:'The Joint-Pain Tea',st:'Someone recommends comfrey root tea for achy joints.',o:['Drink it daily','Avoid drinking it: comfrey contains pyrrolizidine alkaloids that can damage the liver','Drink it only in the evening'],a:1,fb:'Pyrrolizidine alkaloids can damage the liver, sometimes without early warning signs. Do not take comfrey by mouth.',m:'Ask a healthcare professional about safer options for joint pain.'},
+{p:6,t:'The Garden Roots',st:'A neighbour digs up a garden root and says it looks like horseradish. It might be monkshood (Aconitum).',o:['Taste a tiny bit to check','Do not eat it; if anyone has, call poison control immediately','Add it to dinner but cook it well'],a:1,fb:'Aconitum roots are highly toxic to nerves and heart rhythm, and cooking does not make an unidentified root safe.',m:'Never eat a plant you cannot identify with certainty.'},
+{p:7,t:'The Wrong Assumption',st:'A person believes that because licorice root has been used traditionally, taking larger amounts daily must be harmless.',o:['Correct, tradition proves safety','Incorrect: regular large intake can raise blood pressure and lower potassium','Correct, as long as it is sweet'],a:1,fb:'Traditional use does not guarantee safety. Glycyrrhizin can cause high blood pressure, swelling, and low potassium, especially with some medicines.',m:'Tell your pharmacist about herbal products you take regularly.'},
+{p:8,t:'The Aloe Mix-up',st:'A wellness blog recommends “aloe” as a daily cleanse. The bottle mentions aloe latex.',o:['All aloe products are the same soothing gel','Latex is a stimulant laxative, different from inner-leaf gel; check the label and ask a pharmacist','Take extra if no effect'],a:1,fb:'Aloe latex contains anthraquinones that cause cramps and diarrhea, and long-term use can upset body salts.',m:'Natural does not mean harmless. Check the label.'},
+{p:9,t:'The Unlabelled Oil',st:'You find an unlabelled brown oil in a relative’s cupboard; someone says it is “strong laxative oil,” possibly croton oil.',o:['Give it to a constipated child','Do not use it. Croton oil is a severe irritant: keep it away from children and ask for advice on safe disposal','Use a drop on skin to test it'],a:1,fb:'Croton oil is a powerful irritant that can severely injure skin, eyes, and gut.',m:'Label everything and discard unknown oils safely with advice.'}];
+// ---------- What should I do ----------
+const W=[
+['I swallowed part of a plant','Call a poison center or emergency service now, even if you feel fine. Rinse mouth with water and spit out. Stay with someone.',['Never induce vomiting unless a poison specialist tells you to','No milk, food, or home remedies unless advised','Do not wait for symptoms']],
+['My child may have swallowed a plant','Stay calm, check breathing, and call a poison center or emergency service right away. Remove plant pieces from the mouth gently.',['Do not make your child vomit','Do not give milk or food unless advised','Do not wait for symptoms']],
+['Plant sap touched my skin','Remove contaminated clothing and rinse with plenty of running water; wash gently with soap. Wear gloves when helping.',['Do not scrub hard or apply home remedies','Do not touch your eyes','Seek advice if blistering, pain, or spreading redness']],
+['Something entered my eyes','Rinse the eye gently with clean lukewarm running water for about 15 minutes; remove contact lenses if easy. Seek urgent medical advice.',['Do not rub the eye','Do not use drops or remedies unless advised','Seek urgent care for pain or vision changes']],
+['I used an unfamiliar herbal preparation','Stop using it. Keep the container and label. Call a poison center or pharmacist for advice, especially if you feel unwell.',['Do not take more or “flush it out” with home remedies','Do not wait for symptoms','Share how much was used and when']],
+['I am experiencing symptoms after plant exposure','Call a poison center or emergency service now and say that exposure may have occurred.',['Do not drive yourself if dizzy or confused','Do not try home remedies','Do not wait for symptoms to worsen']]];
+const INFO=['What the plant or product was, with the name on the label or a photo','Who is affected: age, weight if known, health conditions and medicines','How much and when exposure may have happened','Symptoms so far'];
+// ---------- Quiz ----------
+const Q=[['Nutmeg is risky mainly in large amounts, not in normal cooking.',1,'Yes, large amounts can cause serious effects.'],['Bitter almond kernels are the same as sweet almonds.',0,'No: bitter kernels can release cyanide.'],['Colocynth is a safe, gentle detox.',0,'No: it can cause severe gut injury.'],['Ephedra products can strain the heart and raise blood pressure.',1,'Yes, they contain stimulant alkaloids.'],['Datura is harmful only if the seeds are eaten.',0,'No: toxic alkaloids are in all parts.'],['Comfrey root tea can damage the liver.',1,'Yes, because of pyrrolizidine alkaloids.'],['Cooking an unknown root makes it safe.',0,'No: aconite-type roots stay toxic.'],['Large amounts of licorice can lower potassium and raise blood pressure.',1,'Yes, because of glycyrrhizin.'],['Aloe latex and aloe vera gel are the same thing.',0,'No: latex is a stimulant laxative.'],['Croton oil is similar to castor oil.',0,'No: croton oil is a severe irritant from a different plant.'],['If a child may have eaten a plant, wait for symptoms before calling.',0,'No: call poison control straight away.'],['Natural means safe.',0,'No: natural products can be poisonous.']];
+// ---------- UI ----------
+const TABS=['Home','Explore Plants','Real-Life Scenarios','What Should I Do?','AI Generator','Prevention','Knowledge Challenge','References'];
+let tab=0;
+function nav(){ $('#nav').innerHTML=TABS.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="go(${i})">${t}</button>`).join('');}
+function go(i,x){tab=i;nav();const m=$('#m');m.style.animation='none';m.offsetHeight;m.style.animation='';[home,plants,scen,wsid,ai,prev,quiz,refs][i](x);scrollTo(0,0);}
+function home(){$('#m').innerHTML=`<div class="hero"><h1>PLANT SAFE</h1><div class="tag">Know It. Avoid It. Handle It.</div><h2>Nature Can Be Powerful. Knowledge Keeps You Safe.</h2><p>Discover the hidden risks of toxic plants, learn how accidental poisoning happens, and explore the right steps to protect yourself and your loved ones.</p><button class="btn" onclick="go(1)">Start Exploring</button></div>
+<div class="grid g3"><button class="card" onclick="go(1)"><h3>🌿 EXPLORE PLANTS</h3>Ten plant profiles in plain language.</button><button class="card" onclick="go(6)"><h3>✅ TEST YOUR KNOWLEDGE</h3>A quick awareness challenge.</button><button class="card" onclick="go(2)"><h3>🏠 REAL-LIFE SCENARIOS</h3>Everyday situations, safest choices.</button></div>
+<p>An AI-powered educational experience designed to help individuals and families recognize plant toxicity, respond safely to accidental exposure, and prevent poisoning.</p>
+<div class="grid g3"><div class="card"><h3>KNOW IT</h3>Understand which plants can be harmful.</div><div class="card"><h3>AVOID IT</h3>Spot risky habits and prevent exposure.</div><div class="card"><h3>HANDLE IT</h3>Respond safely and know when to get help.</div></div>`;}
+function plants(i){ if(i!=null&&i!==undefined)return prof(i);
+$('#m').innerHTML=`<h2>Know Your Plants</h2><div class="grid">${P.map((p,i)=>`<button class="card" onclick="go(1,${i})">${ill(i)}<b>${p.n}</b><br><small><i>${p.s}</i></small></button>`).join('')}</div><small>Illustrations are simplified botanical drawings, not for plant identification.</small>`;}
+function prof(i){const p=P[i],L=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+$('#m').innerHTML=`<button class="btn alt" onclick="go(1)">← All plants</button><h2>${p.n}</h2>${ill(i)}<p><i>${p.s}</i><br><span class="pill">Part: ${p.part}</span> <span class="pill">Toxic substance: ${p.tox}</span></p>
+<h3>Why can it be harmful?</h3><p>${p.why}</p><h3>How can exposure happen?</h3>${L(p.exp)}<h3>Possible health effects</h3>${L(p.eff)}<h3>Who may be at risk?</h3><p>${p.risk}</p><h3>Safety advice</h3>${L(p.safe)}
+<div class="warn"><b>Remember this:</b> ${p.rem}</div>
+<button class="btn alt" ${i>0?`onclick="go(1,${i-1})"`:'disabled'}>← Back</button><button class="btn" ${i<9?`onclick="go(1,${i+1})"`:'disabled'}>Next →</button>`;}
+let si=0;
+function scen(){const s=S[si],p=P[s.p];
+$('#m').innerHTML=`<h2>Real-Life Scenarios</h2><div class="bar"><i style="width:${(si+1)*10}%"></i></div><small>Scenario ${si+1} of 10 · pre-written educational content</small><div class="card"><h3>${s.t} <span class="pill">${p.n}</span></h3><p>${s.st}</p><b>What is the safest approach?</b><div id="o">${s.o.map((o,j)=>`<button class="opt" onclick="ans(${j})">${o}</button>`).join('')}</div><div id="r"></div></div>
+<button class="btn alt" onclick="si=(si+9)%10;scen()">← Back</button><button class="btn" onclick="si=(si+1)%10;scen()">Next →</button>`;}
+function ans(j){const s=S[si];[...document.querySelectorAll('#o .opt')].forEach((b,k)=>{b.disabled=true;if(k==s.a)b.classList.add('right');else if(k==j)b.classList.add('wrong')});
+$('#r').innerHTML=`<div class="warn"><b>${j==s.a?'Safest choice ✓':'Safest choice: '+esc(s.o[s.a])}</b><p>${s.fb}</p><b>Counseling message:</b> ${s.m}</div>`;}
+function wsid(k){ if(k!=null&&k!==undefined)return wdet(k);
+$('#m').innerHTML=`<h2>What Should I Do?</h2><div class="warn"><b>Emergency:</b> Call emergency services immediately for difficulty breathing, seizures, collapse or loss of consciousness, severe confusion, serious chest symptoms, or a severe allergic reaction. This site is not an emergency service: never delay calling.</div><div class="grid g3">${W.map((w,i)=>`<button class="card" onclick="go(3,${i})"><b>${w[0]}</b></button>`).join('')}</div>${contacts()}`;}
+function contacts(){return `<div class="card"><h3>Poison center and emergency contacts</h3>${CONTACTS.length?CONTACTS.map(c=>`<p><b>${esc(c.name)}</b>: ${esc(c.phone)}</p>`).join(''):'<p>No verified contacts configured yet. Organizers: add verified Egyptian poison-center and emergency numbers in the <code>CONTACTS</code> list in the page source.</p>'}</div>`;}
+function wdet(k){const w=W[k];$('#m').innerHTML=`<button class="btn alt" onclick="go(3)">← Back</button><h2>${w[0]}</h2><div class="card"><h3>Immediate safe actions</h3><p>${w[1]}</p><h3>Avoid</h3><ul>${w[2].map(x=>`<li>${x}</li>`).join('')}</ul><h3>When urgent help is needed</h3><p>Whenever the exposure may be dangerous, and always for severe symptoms above.</p><h3>Why not wait?</h3><p>Some poisons cause delayed symptoms that may appear after the best time for treatment.</p><h3>Information to share</h3><ul>${INFO.map(x=>`<li>${x}</li>`).join('')}</ul><small>Keep the plant or a photo, without delaying care or handling it unnecessarily.</small></div><div class="warn">General education only: PLANT SAFE does not diagnose or give individual treatment or antidote advice.</div>${contacts()}`;}
+// ---------- AI generator ----------
+const CTX=['a 3-year-old at home','a teenager at a sleepover','a grandparent using remedies from a friend','a gardener in a backyard','a new parent','a student buying online supplements','a traveller at a local market','a person preparing a family meal'];
+let aiBusy=false;
+function ai(){$('#m').innerHTML=`<h2>AI Smart Scenario Generator</h2><p>Claude writes a new story about one of the ten plants. The safety facts and counseling messages come from our approved knowledge base. Pre-written scenarios are used if AI is unavailable.</p><button class="btn" id="gb" onclick="gen()">Generate a scenario</button><div id="out"></div>`;}
+async function gen(){if(aiBusy)return;aiBusy=true;const out=$('#out');out.innerHTML='<p><span class="sp"></span> Generating…</p>';
+const pi=Math.floor(Math.random()*10),p=P[pi],c=CTX[Math.floor(Math.random()*CTX.length)];
+try{const sample=await claude.use('sample');if(!sample)throw new Error('AI is not available in this view.');
+const prompt=`You write short home-safety scenarios for the public. Plant: ${p.n} (${p.s}). Approved facts (use only these): ${p.why} Safety: ${p.safe.join('; ')}. Context: ${c}.
+Write a realistic everyday story (max 70 words) about accidental or mistaken exposure. Give 3 or 4 possible actions; exactly one is the safest and the safest is never inducing vomiting or home remedies. Do not mention doses or amounts, preparation methods, or treatments/antidotes. Return ONLY JSON: {"story":string,"options":[strings],"correct":index,"why":string (max 40 words)}.`;
+const r=await sample.json(prompt,{cache:false});
+const ok=r&&typeof r.story=='string'&&Array.isArray(r.options)&&r.options.length>=3&&r.options.length<=4&&r.options.every(o=>typeof o=='string'&&o.length<200)&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<r.options.length&&typeof r.why=='string'&&r.story.length<700;
+const bad=/\d+\s*(mg|g|ml|grams?|seeds?|tablespoons?|teaspoons?|drops?)\b|antidote|induce vomiting by|make (him|her|them) vomit/i;
+if(!ok||bad.test(r.story+r.options.join(' ')+r.why))throw new Error('The AI response failed our safety check.');
+show(r,p,true);}catch(e){const s=S[Math.floor(Math.random()*10)];show({story:s.st,options:s.o,correct:s.a,why:s.fb},P[s.p],false,e.message||'AI unavailable');}
+aiBusy=false;}
+function show(r,p,isAI,err){const out=$('#out');out.innerHTML='';const d=document.createElement('div');d.className='card';
+const tg=document.createElement('span');tg.className='pill';tg.textContent=isAI?'AI-generated story':'Pre-written fallback scenario';d.append(tg);
+if(err){const e=document.createElement('p');e.className='mut';e.textContent='Could not use AI ('+err+'). Showing a pre-written scenario.';d.append(e);}
+const h=document.createElement('h3');h.textContent=p.n;const st=document.createElement('p');st.textContent=r.story;d.append(h,st);
+const box=document.createElement('div'),res=document.createElement('div');
+r.options.forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{[...box.children].forEach((x,k)=>{x.disabled=true;if(k==r.correct)x.classList.add('right');else if(k==j)x.classList.add('wrong')});
+res.className='warn';res.innerHTML='';const a=document.createElement('p');a.innerHTML='<b>'+(j==r.correct?'Safest choice ✓':'Safest choice highlighted')+'</b> ';const w=document.createElement('span');w.textContent=r.why;a.append(w);
+const k=document.createElement('p');k.innerHTML='<b>Approved safety message:</b> '+esc(p.rem)+' <b>Prevention tip:</b> '+esc(p.tip)+' <small>If unsure, contact a poison center.</small>';res.append(a,k);};box.append(b);});
+d.append(box,res);out.append(d);}
+// ---------- Prevention ----------
+const PR=[['Keep toxic plants away from children','Know your garden and houseplants; fence or remove risky ones.'],['Store herbal preparations safely','Original labelled containers, out of reach, away from food.'],['Avoid unidentified plants','Never eat or brew a plant you cannot identify.'],['Avoid unverified homemade remedies','Ask a pharmacist before using any home preparation.'],['Read labels','Look for plant names, parts, and warnings.'],['Natural is not automatically safe','Poisons occur in nature.'],['Recognize risky exposure','Chewed leaves, spilled powders, or unlabelled oils: call for advice.'],['Seek reliable advice first','Check with a pharmacist or doctor before medicinal plants.']];
+const PAR=['Keep plants, herbal products, and spices out of reach.','Teach children: “Never eat plants without a grown-up.”','Call a poison center first: do not make a child vomit.','Do not wait for symptoms.','Keep the plant or product label for the professionals.'];
+function prev(){$('#m').innerHTML=`<h2>PREVENTION STARTS AT HOME</h2><div class="grid g3">${PR.map(x=>`<div class="card"><h3>${x[0]}</h3>${x[1]}</div>`).join('')}</div><h2>5 Things Every Parent Should Know</h2>${PAR.map((x,i)=>`<div class="card" style="margin:8px 0"><b style="color:var(--gold);font-size:22px">${i+1}</b> ${x}</div>`).join('')}`;}
+// ---------- Quiz ----------
+let qs,qi,sc;
+function quiz(){qs=[...Q].sort(()=>Math.random()-.5);qi=0;sc=0;$('#m').innerHTML=`<h2>Quick Knowledge Challenge</h2><p>12 true/false questions across all ten plants. This is an awareness game, not an exam.</p><button class="btn" onclick="qn()">Start</button>`;}
+function qn(){if(qi>=qs.length){const x=sc/qs.length;$('#m').innerHTML=`<h2>Your awareness score: ${sc}/${qs.length}</h2><p>${x>.8?'Excellent awareness!':x>.5?'Good start: review the plant profiles.':'Explore the plant profiles and try again.'}</p><div class="warn">Remember: <b>Know it. Avoid it. Handle it.</b> Natural is not always safe, and early calls to poison control save lives.</div><button class="btn" onclick="quiz()">Try again</button>`;return;}
+const q=qs[qi];$('#m').innerHTML=`<h2>Question ${qi+1} of ${qs.length}</h2><div class="bar"><i style="width:${qi/qs.length*100}%"></i></div><div class="card"><p><b>True or false?</b> ${q[0]}</p><div id="o"><button class="opt" onclick="qa(1)">True</button><button class="opt" onclick="qa(0)">False</button></div><div id="r"></div></div>`;}
+function qa(v){const q=qs[qi];if(v==q[1])sc++;[...document.querySelectorAll('#o .opt')].forEach((b,k)=>{b.disabled=true;if(1-k==q[1])b.classList.add('right');else if(1-k==v)b.classList.add('wrong')});
+$('#r').innerHTML=`<div class="warn">${v==q[1]?'Correct. ':'Not quite. '}${q[2]}</div><button class="btn" onclick="qi++;qn()">Next →</button>`;}
+function refs(){$('#m').innerHTML=`<h2>References</h2><p>Educational content is based on the following general sources. Organizers should verify each plant profile against these before presenting.</p><ul><li>MedlinePlus (US National Library of Medicine): herbs and supplements pages and poisoning first-aid topics.</li><li>NIH National Center for Complementary and Integrative Health (NCCIH): herbal safety summaries.</li><li>NIH LiverTox database: comfrey and other herbal hepatotoxicity entries.</li><li>US FDA: rule on dietary supplements containing ephedrine alkaloids.</li><li>World Health Organization: guidance on poisons information and medicinal plants.</li><li>Goldfrank’s Toxicologic Emergencies (clinical toxicology textbook).</li><li>ESCOP and European Medicines Agency herbal monographs, for licorice and aloe.</li></ul><p><small>No toxic doses or treatment protocols are given. Page-level citations are not included and should be added by reviewers.</small></p>`;}
+nav();home();
+</script></body></html>
